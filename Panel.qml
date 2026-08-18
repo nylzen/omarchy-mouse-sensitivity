@@ -193,6 +193,7 @@ Panel {
           opacity: 0.8
           font.family: root.bar ? root.bar.fontFamily : Style.font.family
           font.pixelSize: Style.font.bodySmall
+          textFormat: Text.PlainText
           horizontalAlignment: Text.AlignLeft
           elide: Text.ElideRight
         }

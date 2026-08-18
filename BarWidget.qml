@@ -18,9 +18,12 @@ BarWidget {
     if (root.batteryPercent >= 10) return "󰁺"
     return "󰂎"
   }
-  readonly property string batteryLabel: root.batteryPercent >= 0
-    ? root.batteryDeviceName + " " + root.batteryIcon + " " + root.batteryPercent + "%"
-    : "󰍽"
+  function tooltipText(value) {
+    return String(value || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+  }
 
   function refreshBattery() {
     if (!batteryProcess.running) batteryProcess.running = true
@@ -141,7 +144,7 @@ BarWidget {
     bar: root.bar
     text: "󰍽"
     tooltipText: root.batteryPercent >= 0
-      ? root.batteryDeviceName + " battery: " + root.batteryPercent + "%"
+      ? root.tooltipText(root.batteryDeviceName) + " battery: " + root.batteryPercent + "%"
       : "Mouse sensitivity"
     onPressed: function(buttonCode) {
       if (buttonCode === Qt.LeftButton) root.toggle()
