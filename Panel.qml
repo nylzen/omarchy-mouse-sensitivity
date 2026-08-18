@@ -16,7 +16,19 @@ Panel {
   property bool readRequested: false
   property string statusMessage: ""
   property string activeProfile: "custom"
+  property string batteryDeviceName: ""
+  property int batteryPercent: -1
+  property string batteryState: ""
   readonly property string displayValue: Number(sensitivity).toFixed(2)
+  readonly property string batteryIcon: {
+    if (root.batteryState === "charging") return "󰂄"
+    if (root.batteryPercent >= 90) return "󰁹"
+    if (root.batteryPercent >= 70) return "󰂀"
+    if (root.batteryPercent >= 50) return "󰁾"
+    if (root.batteryPercent >= 30) return "󰁼"
+    if (root.batteryPercent >= 10) return "󰁺"
+    return "󰂎"
+  }
 
   PersistentProperties {
     id: profiles
@@ -171,6 +183,18 @@ Panel {
           opacity: 0.7
           font.family: root.bar ? root.bar.fontFamily : Style.font.family
           font.pixelSize: Style.font.caption
+        }
+
+        Text {
+          width: parent.width
+          visible: root.batteryPercent >= 0
+          text: root.batteryDeviceName + "  " + root.batteryIcon + "  " + root.batteryPercent + "%"
+          color: root.barForeground
+          opacity: 0.8
+          font.family: root.bar ? root.bar.fontFamily : Style.font.family
+          font.pixelSize: Style.font.bodySmall
+          horizontalAlignment: Text.AlignLeft
+          elide: Text.ElideRight
         }
 
         Row {

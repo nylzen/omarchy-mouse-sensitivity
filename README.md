@@ -1,8 +1,8 @@
 # Mouse Sensitivity
 
 Omarchy plugin for changing Hyprland's `input:sensitivity` option with saved
-Work, Gaming, and Custom profiles. It also shows the detected mouse name and
-battery level when UPower exposes battery information.
+Work, Gaming, and Custom profiles. The bar keeps a clean mouse icon, while the
+panel shows the detected mouse name and battery level when UPower exposes it.
 
 ## Install
 
@@ -33,8 +33,8 @@ restart.
 
 Battery information is provided by the system's UPower service. Compatible
 wireless, Bluetooth, and HID++ mice can report a name, charge percentage, and
-charging state. Wired mice and devices without battery telemetry fall back to
-the mouse icon.
+charging state inside the panel. Wired mice and devices without battery
+telemetry hide the battery row and keep the mouse icon.
 
 ## Remove
 

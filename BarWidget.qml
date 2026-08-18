@@ -57,12 +57,18 @@ BarWidget {
     panelLoader.item.bar = root.bar
     panelLoader.item.anchorItem = button
     panelLoader.item.hostWidget = root
+    panelLoader.item.batteryDeviceName = root.batteryDeviceName
+    panelLoader.item.batteryPercent = root.batteryPercent
+    panelLoader.item.batteryState = root.batteryState
   }
 
   implicitWidth: button.implicitWidth
   implicitHeight: button.implicitHeight
 
   onBarChanged: injectPanel()
+  onBatteryDeviceNameChanged: injectPanel()
+  onBatteryPercentChanged: injectPanel()
+  onBatteryStateChanged: injectPanel()
 
   Component.onCompleted: refreshBattery()
 
@@ -85,16 +91,16 @@ BarWidget {
         var selectedName = ""
         var selectedPercent = -1
         var selectedState = ""
-        var devices = String(text || "").split("\\nDEVICE=")
+        var devices = String(text || "").split("\nDEVICE=")
 
         for (var i = 0; i < devices.length; i++) {
           var device = devices[i]
-          if (!/\\n\\s+mouse\\s*\\n/.test(device))
+          if (!/\n\s+mouse\s*\n/.test(device))
             continue
 
-          var model = device.match(/\\n\\s*model:\\s*(.+)/)
-          var percentage = device.match(/\\n\\s*percentage:\\s*([0-9]+)%/)
-          var state = device.match(/\\n\\s*state:\\s*(.+)/)
+          var model = device.match(/\n\s*model:\s*(.+)/)
+          var percentage = device.match(/\n\s*percentage:\s*([0-9]+)%/)
+          var state = device.match(/\n\s*state:\s*(.+)/)
           if (!model || !percentage) continue
 
           selectedName = String(model[1]).trim()
@@ -133,7 +139,7 @@ BarWidget {
     id: button
     anchors.fill: parent
     bar: root.bar
-    text: root.batteryLabel
+    text: "󰍽"
     tooltipText: root.batteryPercent >= 0
       ? root.batteryDeviceName + " battery: " + root.batteryPercent + "%"
       : "Mouse sensitivity"
