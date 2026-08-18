@@ -1,0 +1,45 @@
+# Mouse Sensitivity
+
+Omarchy plugin for changing Hyprland's `input:sensitivity` option with saved
+Work, Gaming, and Custom profiles.
+
+## Install
+
+Install directly from GitHub:
+
+```sh
+omarchy plugin add https://github.com/nylzen/omarchy-mouse-sensitivity.git --enable
+```
+
+The plugin is placed in the bar automatically. If it does not appear immediately,
+run:
+
+```sh
+omarchy-shell shell rescanPlugins
+```
+
+Toggle the panel with `Super + Alt + M`. Select `Work`, `Gaming`, or `Custom`; each
+profile stores its own value locally. Use `Super + Alt + Ctrl + M` to cycle
+profiles without opening the panel. You can also type a value between `-1.00`
+and `1.00` or use the slider. Changes are applied immediately.
+
+The shortcut is defined in `~/.config/hypr/bindings.lua`. Reload Hyprland after
+installing or changing it with `hyprctl reload`.
+
+Profile values and the active profile survive shell restarts. The profiles are
+runtime settings and reset to Hyprland's configured value after a full Hyprland
+restart.
+
+## Remove
+
+```sh
+omarchy plugin remove io.github.nelson.mouse-sensitivity
+```
+
+## Dependencies and permissions
+
+- Requires Omarchy Quickshell and Hyprland.
+- Uses the existing `hyprctl` executable; no packages, services, installers, or
+  remote builds are required.
+- Runs inside the Omarchy shell with the current user's permissions. It does not
+  use `sudo`, write system files, or modify `/usr/share/omarchy`.

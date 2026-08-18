@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.nelson.mouse-sensitivity",
+  "name": "Mouse Sensitivity",
+  "version": "1.0.0",
+  "author": "Nelson",
+  "license": "MIT",
+  "description": "Adjust and switch Hyprland mouse sensitivity profiles.",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "BarWidget.qml" },
+  "barWidget": {
+    "displayName": "Mouse Sensitivity",
+    "description": "Adjust and switch Hyprland mouse sensitivity profiles.",
+    "category": "Settings",
+    "defaultSection": "right",
+    "allowMultiple": false
+  }
+}
