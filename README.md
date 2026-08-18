@@ -1,7 +1,8 @@
 # Mouse Sensitivity
 
 Omarchy plugin for changing Hyprland's `input:sensitivity` option with saved
-Work, Gaming, and Custom profiles.
+Work, Gaming, and Custom profiles. It also shows the detected mouse name and
+battery level when UPower exposes battery information.
 
 ## Install
 
@@ -30,6 +31,11 @@ Profile values and the active profile survive shell restarts. The profiles are
 runtime settings and reset to Hyprland's configured value after a full Hyprland
 restart.
 
+Battery information is provided by the system's UPower service. Compatible
+wireless, Bluetooth, and HID++ mice can report a name, charge percentage, and
+charging state. Wired mice and devices without battery telemetry fall back to
+the mouse icon.
+
 ## Remove
 
 ```sh
@@ -39,7 +45,7 @@ omarchy plugin remove io.github.nelson.mouse-sensitivity
 ## Dependencies and permissions
 
 - Requires Omarchy Quickshell and Hyprland.
-- Uses the existing `hyprctl` executable; no packages, services, installers, or
-  remote builds are required.
+- Uses the existing `hyprctl` executable and UPower service; no extra packages,
+  installers, or remote builds are required.
 - Runs inside the Omarchy shell with the current user's permissions. It does not
   request elevated permissions, write system files, or modify `/usr/share/omarchy`.
