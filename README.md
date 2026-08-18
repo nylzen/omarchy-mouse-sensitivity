@@ -42,4 +42,4 @@ omarchy plugin remove io.github.nelson.mouse-sensitivity
 - Uses the existing `hyprctl` executable; no packages, services, installers, or
   remote builds are required.
 - Runs inside the Omarchy shell with the current user's permissions. It does not
-  use `sudo`, write system files, or modify `/usr/share/omarchy`.
+  request elevated permissions, write system files, or modify `/usr/share/omarchy`.
