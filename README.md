@@ -27,9 +27,11 @@ and `1.00` or use the slider. Changes are applied immediately.
 The shortcut is defined in `~/.config/hypr/bindings.lua`. Reload Hyprland after
 installing or changing it with `hyprctl reload`.
 
-Profile values and the active profile survive shell restarts. The profiles are
-runtime settings and reset to Hyprland's configured value after a full Hyprland
-restart.
+Profile values and the active profile survive shell restarts and theme/layout
+reloads. They are stored in `~/.local/state/omarchy/mouse-sensitivity.json`, so
+reloading Omarchy or changing Hyprland layouts does not wipe them. The current
+Hyprland runtime sensitivity still follows the compositor session and resets to
+Hyprland's configured value after a full restart.
 
 Battery information is provided by the system's UPower service. Compatible
 wireless, Bluetooth, and HID++ mice can report a name, charge percentage, and

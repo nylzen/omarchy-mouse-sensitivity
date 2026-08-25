@@ -2,15 +2,15 @@
   "schemaVersion": 1,
   "id": "io.github.nelson.mouse-sensitivity",
   "name": "Mouse Sensitivity",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "author": "Nelson",
   "license": "MIT",
-  "description": "Adjust and switch Hyprland mouse sensitivity profiles.",
+  "description": "Adjust and switch Hyprland mouse sensitivity profiles with local state persistence.",
   "kinds": ["bar-widget"],
   "entryPoints": { "barWidget": "BarWidget.qml" },
   "barWidget": {
     "displayName": "Mouse Sensitivity",
-    "description": "Adjust and switch Hyprland mouse sensitivity profiles.",
+    "description": "Adjust and switch Hyprland mouse sensitivity profiles with local state persistence.",
     "category": "Settings",
     "defaultSection": "right",
     "allowMultiple": false

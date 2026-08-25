@@ -19,6 +19,13 @@ Panel {
   property string batteryDeviceName: ""
   property int batteryPercent: -1
   property string batteryState: ""
+  readonly property string storagePath: {
+    var stateHome = Quickshell.env("XDG_STATE_HOME")
+    var basePath = stateHome && stateHome !== ""
+      ? stateHome
+      : Quickshell.env("HOME") + "/.local/state"
+    return basePath + "/omarchy/mouse-sensitivity.json"
+  }
   readonly property string displayValue: Number(sensitivity).toFixed(2)
   readonly property string batteryIcon: {
     if (root.batteryState === "charging") return "󰂄"
@@ -30,16 +37,23 @@ Panel {
     return "󰂎"
   }
 
-  PersistentProperties {
-    id: profiles
-    reloadableId: "io.github.nelson.mouse-sensitivity"
-    property real work: 0
-    property real gaming: 0.5
-    property real custom: 0
-    property string active: "custom"
+  FileView {
+    id: profileStore
+    path: root.storagePath
+    watchChanges: true
+    onFileChanged: reload()
+    onAdapterUpdated: writeAdapter()
+
+    JsonAdapter {
+      id: profiles
+      property real work: 0
+      property real gaming: 0.5
+      property real custom: 0
+      property string active: "custom"
+    }
   }
 
-  Component.onCompleted: root.activeProfile = profiles.active
+  Component.onCompleted: root.syncActiveProfile(profiles.active)
 
   function open(payloadJson) {
     root.controller.show()
@@ -108,6 +122,11 @@ Panel {
     return Number(profiles.custom)
   }
 
+  function syncActiveProfile(name) {
+    root.activeProfile = name
+    root.sensitivity = profileValue(name)
+  }
+
   function saveProfile(name, value) {
     if (name === "work") profiles.work = value
     else if (name === "gaming") profiles.gaming = value
@@ -143,6 +162,22 @@ Panel {
     function onSensitivityChanged() {
       valueField.text = root.displayValue
       slider.value = root.sensitivity
+    }
+  }
+
+  Connections {
+    target: profiles
+    function onActiveChanged() {
+      root.syncActiveProfile(profiles.active)
+    }
+    function onWorkChanged() {
+      if (root.activeProfile === "work") root.sensitivity = profiles.work
+    }
+    function onGamingChanged() {
+      if (root.activeProfile === "gaming") root.sensitivity = profiles.gaming
+    }
+    function onCustomChanged() {
+      if (root.activeProfile === "custom") root.sensitivity = profiles.custom
     }
   }
 
